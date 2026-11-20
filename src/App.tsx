@@ -65,6 +65,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { MemberPortalPage } from './pages/MemberPortalPage';
 import { ZatiRecordPage } from './pages/ZatiRecordPage';
 import { AdminLoginModal } from './components/AdminLoginModal';
+import { InstallAppBanner } from './components/InstallAppBanner';
 
 export function App() {
   // Admin authentication state managed strictly by Firebase Authentication
@@ -126,12 +127,16 @@ export function App() {
   const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
   const [isReceiptDuplicate, setIsReceiptDuplicate] = useState(false);
 
-  // Check URL parameters for ?verify=receipt_id
+  // Check URL parameters for ?verify=receipt_id  and ?page=<page-id> (PWA shortcuts)
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const verifyId = urlParams.get('verify');
     if (verifyId) {
       setVerifyReceiptId(verifyId);
+    }
+    const pageParam = urlParams.get('page');
+    if (pageParam) {
+      setCurrentPage(pageParam);
     }
   }, []);
 
@@ -831,6 +836,9 @@ export function App() {
         onClose={() => setIsAdminLoginModalOpen(false)}
         onSuccess={handleAdminLoginSuccess}
       />
+
+      {/* Home screen install prompt (PWA) */}
+      <InstallAppBanner />
     </div>
   );
 }

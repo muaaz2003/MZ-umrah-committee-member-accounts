@@ -38,6 +38,14 @@
     color: #1F2937;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+
+  /* Installed-app mode: keep content clear of the notch / home indicator */
+  @media (display-mode: standalone) {
+    body {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
 }
 
 .font-urdu,
