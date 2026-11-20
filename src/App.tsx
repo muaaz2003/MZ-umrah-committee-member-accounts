@@ -73,6 +73,8 @@ export function App() {
     return auth.currentUser != null;
   });
   const [isAdminLoginModalOpen, setIsAdminLoginModalOpen] = useState(false);
+  // Page the admin asked for before being sent to the login modal
+  const [pendingPage, setPendingPage] = useState<string | null>(null);
 
   // Navigation & Page State - Default to 'zati-record' as requested by user
   const [currentPage, setCurrentPage] = useState<string>('zati-record');
@@ -127,17 +129,35 @@ export function App() {
   const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
   const [isReceiptDuplicate, setIsReceiptDuplicate] = useState(false);
 
-  // Check URL parameters for ?verify=receipt_id  and ?page=<page-id> (PWA shortcuts)
+  // URL routing:
+  //   ?verify=<receiptId>  -> public receipt verification (QR codes)
+  //   ?page=<pageId>       -> home screen shortcuts
+  //   #/<pageId>           -> normal in-app navigation, so reload / back / forward keep the page
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const verifyId = urlParams.get('verify');
     if (verifyId) {
       setVerifyReceiptId(verifyId);
     }
+
+    const applyLocation = () => {
+      const hashPage = window.location.hash.replace(/^#\/?/, '').trim();
+      if (hashPage) {
+        setSelectedMemberId(null);
+        setCurrentPage(hashPage);
+      }
+    };
+
     const pageParam = urlParams.get('page');
     if (pageParam) {
       setCurrentPage(pageParam);
+      window.history.replaceState(null, '', `#/${pageParam}`);
+    } else {
+      applyLocation();
     }
+
+    window.addEventListener('hashchange', applyLocation);
+    return () => window.removeEventListener('hashchange', applyLocation);
   }, []);
 
   // Fetch data from Firestore.
@@ -448,7 +468,12 @@ export function App() {
   // Admin Login and Logout Handlers
   const handleAdminLoginSuccess = () => {
     setIsAdminLoggedIn(true);
-    setCurrentPage('dashboard');
+    const destination = pendingPage && pendingPage !== 'zati-record' ? pendingPage : 'dashboard';
+    setPendingPage(null);
+    setCurrentPage(destination);
+    if (window.location.hash !== `#/${destination}`) {
+      window.location.hash = `#/${destination}`;
+    }
     setIsAdminLoginModalOpen(false);
   };
 
@@ -476,6 +501,26 @@ export function App() {
     setAuditLogs([]);
     setCurrentPage('zati-record');
     setSelectedMemberId(null);
+    if (window.location.hash !== '#/zati-record') {
+      window.location.hash = '#/zati-record';
+    }
+  };
+
+  // Single navigation entry point: applies the admin-only gate and keeps the URL in sync,
+  // so a link always either navigates or asks for login - never silently does nothing.
+  const navigate = (page: string) => {
+    setSelectedMemberId(null);
+
+    if (page !== 'zati-record' && !isAdminLoggedIn) {
+      setPendingPage(page);
+      setIsAdminLoginModalOpen(true);
+      return;
+    }
+
+    setCurrentPage(page);
+    if (window.location.hash !== `#/${page}`) {
+      window.location.hash = `#/${page}`;
+    }
   };
 
   // If viewing a verification QR link
@@ -499,10 +544,7 @@ export function App() {
       {/* Sidebar Navigation */}
       <Sidebar
         currentPage={currentPage}
-        onNavigate={(page) => {
-          setCurrentPage(page);
-          setSelectedMemberId(null);
-        }}
+        onNavigate={navigate}
         userRole={currentUser.role}
         onOpenQistWasool={() => handleOpenQistWasool()}
         onOpenAddMember={handleOpenAddMember}
@@ -525,10 +567,7 @@ export function App() {
           }}
           overdueCount={overdueCount}
           todayDueCount={todayDueCount}
-          onNavigate={(page) => {
-            setCurrentPage(page);
-            setSelectedMemberId(null);
-          }}
+          onNavigate={navigate}
           currentPage={currentPage}
           selectedMember={selectedMember}
           onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -608,11 +647,12 @@ export function App() {
                 setIsReceiptDuplicate(true);
                 setIsReceiptModalOpen(true);
               }}
-              onNavigate={(page) => setCurrentPage(page)}
+              onNavigate={navigate}
             />
           ) : currentPage === 'members' ? (
             /* All Members View */
             <MembersListPage
+              key="members"
               members={members}
               onOpenAddMember={handleOpenAddMember}
               onOpenEditMember={handleOpenEditMember}
@@ -627,6 +667,7 @@ export function App() {
           ) : currentPage === 'plan-24' ? (
             /* 24 Month Committee Members (Rs. 120,000) */
             <MembersListPage
+              key="plan-24"
               members={members}
               onOpenAddMember={handleOpenAddMember}
               onOpenEditMember={handleOpenEditMember}
@@ -642,6 +683,7 @@ export function App() {
           ) : currentPage === 'plan-36' ? (
             /* 36 Month Committee Members (Rs. 180,000) */
             <MembersListPage
+              key="plan-36"
               members={members}
               onOpenAddMember={handleOpenAddMember}
               onOpenEditMember={handleOpenEditMember}
@@ -669,6 +711,7 @@ export function App() {
           ) : currentPage === 'due' ? (
             /* Due Installments (Fixed 15th monthly system) */
             <DueInstallmentsPage
+              key="due"
               installments={installments}
               members={members}
               onOpenQistWasool={handleOpenQistWasool}
@@ -680,6 +723,7 @@ export function App() {
           ) : currentPage === 'overdue' ? (
             /* Overdue Installments */
             <DueInstallmentsPage
+              key="overdue"
               installments={installments}
               members={members}
               onOpenQistWasool={handleOpenQistWasool}
@@ -833,7 +877,10 @@ export function App() {
       {/* Admin Login Modal (Firebase Auth) */}
       <AdminLoginModal
         isOpen={isAdminLoginModalOpen}
-        onClose={() => setIsAdminLoginModalOpen(false)}
+        onClose={() => {
+          setIsAdminLoginModalOpen(false);
+          setPendingPage(null);
+        }}
         onSuccess={handleAdminLoginSuccess}
       />
 

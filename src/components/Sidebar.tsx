@@ -74,11 +74,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   const handleNavClick = (pageId: string) => {
-    if (!isAdminLoggedIn && pageId !== 'zati-record') {
-      setIsMobileOpen(false);
-      onOpenAdminLogin();
-      return;
-    }
+    // The gate for admin-only pages lives in App's navigate(); it opens the login
+    // modal and returns to the requested page after a successful sign-in.
     onNavigate(pageId);
     setIsMobileOpen(false);
   };
