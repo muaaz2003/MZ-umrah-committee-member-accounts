@@ -57,6 +57,21 @@ npm run icons
 This rewrites `public/icons/*` (192, 512, 1024, maskable 192/512, iOS 180, favicons).
 Replace the logo file and re-run if the branding changes.
 
+## Troubleshooting the installed app
+
+**Android: tapping the icon does nothing.** The launcher entry (a WebAPK) went stale, usually because
+the manifest changed after installing. Fix it once:
+
+1. Long-press the icon → **App info** → **Uninstall** (or just remove it from the home screen).
+2. Open the site in **Chrome** again, menu → **Install app**.
+3. Launch it from the home screen once to confirm.
+
+Avoid changing `start_url`, `id` or `scope` in `public/manifest.webmanifest` afterwards — those are what
+the installed app is bound to.
+
+**Stale version after a deploy.** The service worker is versioned in `public/sw.js` (`VERSION`). Bump it
+when you change caching behaviour so old clients drop their caches.
+
 ## Offline behaviour
 
 `public/sw.js` is network-first for pages (so ledger data is never stale) and

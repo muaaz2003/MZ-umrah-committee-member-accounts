@@ -6,7 +6,7 @@
    - Cross-origin (Firebase, Google Fonts): never touched -> straight to network.
 */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `mza-shell-${VERSION}`;
 const ASSET_CACHE = `mza-assets-${VERSION}`;
 
