@@ -10,9 +10,14 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-icons.ps1",
-    "deploy": "npm run build && npx firebase-tools deploy --only hosting"
+    "deploy": "npm run build && npx firebase-tools deploy --only hosting",
+    "apk:sync": "npm run build && npx cap sync android",
+    "apk": "npm run apk:sync && cd android && gradlew.bat assembleDebug"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
     "firebase": "^12.18.0",
     "html2canvas-pro": "^2.4.2",
     "jspdf": "^4.2.1",

@@ -3,6 +3,7 @@ build/
 dist/
 coverage/
 .firebase/
+public/downloads/*.bin
 .DS_Store
 *.log
 .env*

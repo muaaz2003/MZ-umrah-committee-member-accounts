@@ -57,6 +57,28 @@ npm run icons
 This rewrites `public/icons/*` (192, 512, 1024, maskable 192/512, iOS 180, favicons).
 Replace the logo file and re-run if the branding changes.
 
+## Android APK
+
+`android/` is a Capacitor wrapper around the live site (`server.url` in `capacitor.config.ts`). The APK
+always loads the deployed version, so app changes do not need a new APK.
+
+Requirements: JDK 21, Android SDK platform 36 + build-tools 36, and `ANDROID_HOME` pointing at the SDK.
+
+```bash
+npm install
+npm run apk       # build web assets, sync, then assembleDebug
+```
+
+Output: `android/app/build/outputs/apk/debug/app-debug.apk` — copy it to the phone and tap to install
+(allow "Install unknown apps" once for the file manager / browser used).
+
+The launcher icon comes from `public/icons/`; after changing the logo run:
+
+```bash
+npm run icons
+powershell -ExecutionPolicy Bypass -File scripts/generate-android-icons.ps1
+```
+
 ## Troubleshooting the installed app
 
 **Android: tapping the icon does nothing.** The launcher entry (a WebAPK) went stale, usually because
