@@ -294,7 +294,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
   if (!isOpen) return null;
 
   const cleanNum = Number(String(monthlyInstallment).replace(/[^0-9]/g, ''));
-  const validMonthly = isNaN(cleanNum) || cleanNum < 5000 ? 5000 : Math.min(10000, cleanNum);
+  const validMonthly = isNaN(cleanNum) || cleanNum < 5000 ? 5000 : cleanNum;
   const totalAmount = planMonths * validMonthly;
 
   const quickAmounts = [5000, 8000, 10000];
@@ -402,8 +402,8 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
 
     const cleanMonthly = String(monthlyInstallment).replace(/[^0-9]/g, '');
     const finalMonthly = Number(cleanMonthly);
-    if (!cleanMonthly || isNaN(finalMonthly) || finalMonthly < 5000 || finalMonthly > 10000) {
-      setErrorMessage('ماہانہ قسط کی رقم 5,000 سے 10,000 روپے کے درمیان ہونی چاہیے (5,000 سے 10,000 تک ممبر کی مرضی ہے)۔');
+    if (!cleanMonthly || isNaN(finalMonthly) || finalMonthly < 5000) {
+      setErrorMessage('ماہانہ قسط کی رقم کم از کم 5,000 روپے ہونی چاہیے (زیادہ سے زیادہ کی کوئی حد نہیں)۔');
       return;
     }
 
@@ -723,12 +723,12 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
               </div>
             </div>
 
-            {/* Monthly Installment: 5,000 / 8,000 / 10,000 */}
+            {/* Monthly Installment: Rs. 5,000+ (No Maximum Limit) */}
             <div className="space-y-2.5 pt-1 border-t border-slate-200/80">
               <div className="flex items-center justify-between text-right" dir="rtl">
                 <label className="block text-xs font-bold text-slate-800 tracking-wide">
                   <span className="text-slate-900">ماہانہ قسط کی رقم منتخب کریں *</span>{' '}
-                  <bdi dir="ltr" className="font-sans text-[11px] text-slate-500 font-semibold">(Select Monthly Installment: 5K, 8K, 10K)</bdi>
+                  <bdi dir="ltr" className="font-sans text-[11px] text-slate-500 font-semibold">(Select Monthly Installment: Rs. 5,000+)</bdi>
                 </label>
                 <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200" dir="ltr">
                   {formatPKR(validMonthly)} / Month
@@ -787,16 +787,14 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                       const num = Number(monthlyInstallment);
                       if (!monthlyInstallment || isNaN(num) || num < 5000) {
                         setMonthlyInstallment(5000);
-                      } else if (num > 10000) {
-                        setMonthlyInstallment(10000);
                       }
                     }}
                     className="w-full pl-12 pr-3.5 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 focus:outline-hidden transition-all shadow-2xs"
-                    placeholder="یا رقم خود درج کریں (5,000 تا 10,000)"
+                    placeholder="یا کوئی بھی رقم خود درج کریں (کم از کم 5,000)"
                   />
                 </div>
                 <span className="text-[11px] text-slate-500 font-medium shrink-0 text-right" dir="rtl">
-                  (5,000 تا 10,000 کے درمیان)
+                  (کم از کم 5,000 — زیادہ کی کوئی حد نہیں)
                 </span>
               </div>
 

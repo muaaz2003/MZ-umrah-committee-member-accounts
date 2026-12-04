@@ -382,7 +382,7 @@ export async function createMember(
       : data.memberNumber.trim();
 
   const planMonths = data.planMonths === 36 ? 36 : 24;
-  const monthly = Math.max(5000, Math.min(10000, Number(data.monthlyInstallment) || 5000));
+  const monthly = Math.max(5000, Number(data.monthlyInstallment) || 5000);
   const totalAmount = data.totalCommitteeAmount || (planMonths * monthly);
   const joiningDate = data.joiningDate || '2026-10-01';
   const firstDueDate = data.firstInstallmentDueDate || '2026-10-10';
@@ -460,7 +460,7 @@ export async function updateMember(
     data.planMonths === 36 || data.planMonths === 24 ? data.planMonths : existingMember.planMonths;
   const targetMonthly =
     data.monthlyInstallment !== undefined
-      ? Math.max(5000, Math.min(10000, Number(data.monthlyInstallment) || existingMember.monthlyInstallment || 5000))
+      ? Math.max(5000, Number(data.monthlyInstallment) || existingMember.monthlyInstallment || 5000)
       : existingMember.monthlyInstallment;
   const firstDueDate = data.firstInstallmentDueDate || existingMember.firstInstallmentDueDate || '2026-10-10';
   const memberNum = data.memberNumber || existingMember.memberNumber || 'MZA-#001';

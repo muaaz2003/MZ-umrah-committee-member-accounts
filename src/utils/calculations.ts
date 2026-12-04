@@ -11,7 +11,6 @@ import {
 
 export const DEFAULT_MONTHLY_INSTALLMENT = 5000;
 export const MIN_MONTHLY_INSTALLMENT = 5000;
-export const MAX_MONTHLY_INSTALLMENT = 10000;
 export const COMMITTEE_START_DATE = '2026-10-01';
 export const COMMITTEE_FIRST_DUE_DATE = '2026-10-10';
 export const COMMITTEE_DUE_DAY = 10; // 10th of every month

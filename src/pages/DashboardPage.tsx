@@ -704,7 +704,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   Plan A — 24 Months Committee
                 </h3>
                 <span className="text-[11px] text-gray-500">
-                  Target: 24 Monthly Installments (Rs. 5,000–10,000/mo)
+                  Target: 24 Monthly Installments (Rs. 5,000+/mo)
                 </span>
               </div>
             </div>
@@ -766,7 +766,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   Plan B — 36 Months Committee
                 </h3>
                 <span className="text-[11px] text-gray-500">
-                  Target: 36 Monthly Installments (Rs. 5,000–10,000/mo)
+                  Target: 36 Monthly Installments (Rs. 5,000+/mo)
                 </span>
               </div>
             </div>
