@@ -69,7 +69,19 @@ npm install
 npm run apk       # build web assets, sync, then assembleDebug
 ```
 
-Output: `android/app/build/outputs/apk/debug/app-debug.apk` — copy it to the phone and tap to install
+Output: `android/app/build/outputs/apk/debug/app-debug.apk` - copy it to the phone and tap to install
+
+The signed build is also published as a GitHub release (sideload only, no Play Store):
+
+```
+https://github.com/muaaz2003/MZ-umrah-committee-member-accounts/releases/latest
+```
+
+After rebuilding, replace the release asset:
+
+```powershell
+gh release upload v1.0.0 MZA-Umrah.apk --clobber
+```
 (allow "Install unknown apps" once for the file manager / browser used).
 
 The launcher icon comes from `public/icons/`; after changing the logo run:
