@@ -81,7 +81,7 @@
 
 #pdf-voucher-container input,
 #pdf-voucher-container textarea {
-  line-height: 1.35;
+  line-height: 2.7;
   font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
 }
 
@@ -110,6 +110,7 @@
   box-sizing: border-box !important;
   letter-spacing: 0 !important;
   word-break: break-word !important;
+  line-height: 2.7 !important;
 }
 
 .cloned-form-field-replacement[dir="rtl"],

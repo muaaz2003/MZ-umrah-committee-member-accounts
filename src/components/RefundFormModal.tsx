@@ -516,6 +516,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                 box-sizing: border-box !important;
                 letter-spacing: 0 !important;
                 word-break: break-word !important;
+                line-height: 2.7 !important;
               }
             `;
             clonedDoc.head.appendChild(styleEl);
@@ -604,23 +605,22 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
 
               if (isTextarea) {
                 replacement.style.minHeight = `${heightPx}px`;
+                replacement.style.height = 'auto';
                 replacement.style.paddingTop = computed.paddingTop || '6px';
                 replacement.style.paddingBottom = computed.paddingBottom || '6px';
                 replacement.style.whiteSpace = 'pre-wrap';
                 replacement.style.wordBreak = 'break-word';
-                replacement.style.lineHeight = computed.lineHeight || '1.6';
+                replacement.style.overflow = 'visible';
+                replacement.style.lineHeight = '2.7';
               } else {
-                replacement.style.height = `${heightPx}px`;
-                replacement.style.paddingTop = '0px';
-                replacement.style.paddingBottom = '0px';
-                replacement.style.whiteSpace = 'nowrap';
-                replacement.style.overflow = 'hidden';
-                replacement.style.textOverflow = 'ellipsis';
-                // Vertical alignment matching input height
-                const borderTop = parseFloat(computed.borderTopWidth) || 1;
-                const borderBottom = parseFloat(computed.borderBottomWidth) || 1;
-                const innerH = Math.max(14, heightPx - borderTop - borderBottom - 2);
-                replacement.style.lineHeight = `${innerH}px`;
+                replacement.style.minHeight = `${heightPx}px`;
+                replacement.style.height = 'auto';
+                replacement.style.paddingTop = computed.paddingTop || '2px';
+                replacement.style.paddingBottom = computed.paddingBottom || '2px';
+                replacement.style.whiteSpace = 'pre-wrap';
+                replacement.style.wordBreak = 'break-word';
+                replacement.style.overflow = 'visible';
+                replacement.style.lineHeight = '2.7';
               }
 
               // Prioritize embedded Urdu/Arabic Unicode fonts with fallback
@@ -1003,7 +1003,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     onChange={(e) => setVoucherNumber(e.target.value)}
                     placeholder="#MZA-REF-0079"
                     dir="ltr"
-                    className="w-28 xs:w-30 sm:w-32 px-2 py-1 min-h-[32px] font-mono font-bold text-xs text-rose-700 border border-slate-300 rounded-md bg-white focus:outline-hidden focus:border-emerald-600 text-center shadow-2xs"
+                    className="w-28 xs:w-30 sm:w-32 px-2 py-1 min-h-[32px] font-mono font-bold text-xs text-rose-700 border border-slate-300 rounded-md bg-white focus:outline-hidden focus:border-emerald-600 text-center leading-[2.7] shadow-2xs"
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2 w-full sm:w-auto">
@@ -1014,7 +1014,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     onChange={(e) => setRefundDate(e.target.value)}
                     placeholder="DD-MMM-YYYY"
                     dir="ltr"
-                    className="w-28 xs:w-30 sm:w-32 px-2 py-1 min-h-[32px] font-semibold text-xs text-slate-900 border border-slate-300 rounded-md bg-white focus:outline-hidden focus:border-emerald-600 text-center shadow-2xs"
+                    className="w-28 xs:w-30 sm:w-32 px-2 py-1 min-h-[32px] font-semibold text-xs text-slate-900 border border-slate-300 rounded-md bg-white focus:outline-hidden focus:border-emerald-600 text-center leading-[2.7] shadow-2xs"
                   />
                 </div>
               </div>
@@ -1056,7 +1056,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       setSalutationName(e.target.value);
                     }}
                     placeholder="ممبر کا مکمل نام..."
-                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-bold border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-normal"
+                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-bold border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-[2.7]"
                     dir="rtl"
                   />
                 </div>
@@ -1074,7 +1074,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       setSalutationFather(e.target.value);
                     }}
                     placeholder="والد یا شوہر کا نام..."
-                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-bold border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-normal"
+                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-bold border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-[2.7]"
                     dir="rtl"
                   />
                 </div>
@@ -1090,7 +1090,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     onChange={(e) => setCnic(e.target.value)}
                     placeholder="42401-XXXXXXX-X"
                     dir="ltr"
-                    className="w-full px-2 py-1.5 min-h-[38px] text-slate-900 font-mono font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs shadow-2xs"
+                    className="w-full px-2 py-1.5 min-h-[38px] text-slate-900 font-mono font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs leading-[2.7] shadow-2xs"
                   />
                 </div>
 
@@ -1105,7 +1105,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     onChange={(e) => setMemberNumber(e.target.value)}
                     placeholder="#FGN-085"
                     dir="ltr"
-                    className="w-full px-2 py-1.5 min-h-[38px] text-rose-700 font-bold font-mono border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs shadow-2xs"
+                    className="w-full px-2 py-1.5 min-h-[38px] text-rose-700 font-bold font-mono border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs leading-[2.7] shadow-2xs"
                   />
                 </div>
 
@@ -1120,7 +1120,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     onChange={(e) => setGroupNumber(e.target.value)}
                     placeholder="#FGN-078"
                     dir="ltr"
-                    className="w-full px-2 py-1.5 min-h-[38px] text-slate-800 font-bold font-mono border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs shadow-2xs"
+                    className="w-full px-2 py-1.5 min-h-[38px] text-slate-800 font-bold font-mono border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs leading-[2.7] shadow-2xs"
                   />
                 </div>
 
@@ -1135,7 +1135,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0300XXXXXXX"
                     dir="ltr"
-                    className="w-full px-2 py-1.5 min-h-[38px] text-slate-900 font-mono font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs shadow-2xs"
+                    className="w-full px-2 py-1.5 min-h-[38px] text-slate-900 font-mono font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-center text-xs leading-[2.7] shadow-2xs"
                   />
                 </div>
 
@@ -1149,7 +1149,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="مکان نمبر، بلاک، گلی، کالونی، شہر..."
-                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-normal"
+                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-[2.7]"
                     dir="rtl"
                   />
                 </div>
@@ -1164,7 +1164,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                     value={area}
                     onChange={(e) => setArea(e.target.value)}
                     placeholder="علاقہ مثلاً گلشن بہار، اورنگی..."
-                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-normal"
+                    className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 font-medium border border-slate-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] shadow-2xs leading-[2.7]"
                     dir="rtl"
                   />
                 </div>
@@ -1191,7 +1191,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                   onChange={(e) => setSalutationName(e.target.value)}
                   placeholder="نام محترم..."
                   dir="rtl"
-                  className="pr-3.5 pl-2 py-1 min-h-[34px] border-b-2 border-emerald-800 font-bold text-rose-700 bg-white/90 rounded-md focus:outline-hidden min-w-[110px] sm:min-w-[140px] flex-1 sm:flex-initial text-right font-nastaliq text-[13px] leading-normal"
+                  className="pr-3.5 pl-2 py-1 min-h-[34px] border-b-2 border-emerald-800 font-bold text-rose-700 bg-white/90 rounded-md focus:outline-hidden min-w-[110px] sm:min-w-[140px] flex-1 sm:flex-initial text-right font-nastaliq text-[13px] leading-[2.7]"
                 />
                 <span className="font-bold text-[#064E3B]">ولد:</span>
                 <input
@@ -1200,7 +1200,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                   onChange={(e) => setSalutationFather(e.target.value)}
                   placeholder="والد کا نام..."
                   dir="rtl"
-                  className="pr-3.5 pl-2 py-1 min-h-[34px] border-b-2 border-emerald-800 font-bold text-rose-700 bg-white/90 rounded-md focus:outline-hidden min-w-[110px] sm:min-w-[140px] flex-1 sm:flex-initial text-right font-nastaliq text-[13px] leading-normal"
+                  className="pr-3.5 pl-2 py-1 min-h-[34px] border-b-2 border-emerald-800 font-bold text-rose-700 bg-white/90 rounded-md focus:outline-hidden min-w-[110px] sm:min-w-[140px] flex-1 sm:flex-initial text-right font-nastaliq text-[13px] leading-[2.7]"
                 />
                 <span className="font-bold text-[#064E3B]">صاحب —</span>
                 <span className="font-bold text-emerald-900 text-xs sm:text-[13px] text-right">السلام علیکم ورحمۃ اللہ وبرکاتہ</span>
@@ -1217,7 +1217,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={totalCollectedAmount}
                       onChange={(e) => handleAmountChange(e.target.value)}
                       placeholder="120,000"
-                      className="w-28 sm:w-32 px-2 py-1 min-h-[34px] font-mono font-black text-slate-950 border-2 border-emerald-700 rounded-lg text-center focus:outline-hidden bg-emerald-50/50 text-xs"
+                      className="w-28 sm:w-32 px-2 py-1 min-h-[34px] font-mono font-black text-slate-950 border-2 border-emerald-700 rounded-lg text-center focus:outline-hidden bg-emerald-50/50 text-xs leading-[2.7]"
                     />
                   </div>
                 </div>
@@ -1233,7 +1233,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={amountInWordsEnglish}
                       onChange={(e) => setAmountInWordsEnglish(e.target.value)}
                       placeholder="One Hundred Twenty Thousand Rupees Only"
-                      className="w-full px-2.5 py-1.5 min-h-[38px] font-medium border border-slate-300 rounded-lg bg-slate-50 focus:outline-hidden focus:border-emerald-600 text-xs text-rose-700 font-semibold shadow-2xs"
+                      className="w-full px-2.5 py-1.5 min-h-[38px] font-medium border border-slate-300 rounded-lg bg-slate-50 focus:outline-hidden focus:border-emerald-600 text-xs text-rose-700 font-semibold leading-[2.7] shadow-2xs"
                     />
                   </div>
                   <div dir="rtl" className="w-full">
@@ -1246,7 +1246,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       onChange={(e) => setAmountInWordsUrdu(e.target.value)}
                       placeholder="ایک لاکھ بیس ہزار"
                       dir="rtl"
-                      className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] font-bold font-nastaliq border border-slate-300 rounded-lg bg-slate-50 focus:outline-hidden focus:border-emerald-600 text-[13.5px] text-rose-700 text-right shadow-2xs leading-normal"
+                      className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] font-bold font-nastaliq border border-slate-300 rounded-lg bg-slate-50 focus:outline-hidden focus:border-emerald-600 text-[13.5px] text-rose-700 text-right shadow-2xs leading-[2.7]"
                     />
                   </div>
                 </div>
@@ -1264,7 +1264,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       onChange={(e) => handleReceivedFigureChange(e.target.value)}
                       placeholder="120,000"
                       dir="ltr"
-                      className="w-24 sm:w-28 px-1.5 py-1 min-h-[34px] font-mono font-bold text-center border border-emerald-700 rounded-md bg-white focus:outline-hidden text-xs shadow-2xs"
+                      className="w-24 sm:w-28 px-1.5 py-1 min-h-[34px] font-mono font-bold text-center border border-emerald-700 rounded-md bg-white focus:outline-hidden text-xs leading-[2.7] shadow-2xs"
                     />
                     <input
                       type="text"
@@ -1272,7 +1272,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       onChange={(e) => setReceivedWords(e.target.value)}
                       placeholder="ایک لاکھ بیس ہزار"
                       dir="rtl"
-                      className="flex-1 min-w-[130px] sm:min-w-[180px] pr-3.5 pl-2.5 py-1.5 min-h-[38px] border border-slate-300 rounded-md bg-white text-rose-700 font-bold focus:outline-hidden text-right font-nastaliq text-[13.5px] leading-normal shadow-2xs"
+                      className="flex-1 min-w-[130px] sm:min-w-[180px] pr-3.5 pl-2.5 py-1.5 min-h-[38px] border border-slate-300 rounded-md bg-white text-rose-700 font-bold focus:outline-hidden text-right font-nastaliq text-[13.5px] leading-[2.7] shadow-2xs"
                     />
                     <span className="font-bold text-[#064E3B] shrink-0">انتظامیہ عمرہ کمیٹی سے وصول کر لی ہے۔</span>
                   </div>
@@ -1295,7 +1295,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                   onChange={(e) => setQistDescription(e.target.value)}
                   placeholder="مثلاً: قسط نمبر 1 تا 12، یا مکمل کمیٹی رقم برائے ریفنڈ / کینسلیشن..."
                   dir="rtl"
-                  className="w-full pr-3.5 pl-2.5 py-1.5 text-slate-900 font-semibold border border-slate-300 rounded-lg focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500 text-right font-nastaliq min-h-[46px] resize-y text-[13px] leading-normal"
+                  className="w-full pr-3.5 pl-2.5 py-1.5 text-slate-900 font-semibold border border-slate-300 rounded-lg focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500 text-right font-nastaliq min-h-[46px] resize-y text-[13px] leading-[2.7]"
                 />
               </div>
             </div>
@@ -1331,7 +1331,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                   onChange={(e) => setMemberFeedback(e.target.value)}
                   placeholder="اپنی رائے یا تاثرات تحریر فرمائیں..."
                   dir="rtl"
-                  className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 border border-amber-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] leading-normal shadow-2xs"
+                  className="w-full pr-3.5 pl-2.5 py-1.5 min-h-[38px] text-slate-900 border border-amber-300 rounded-lg bg-white focus:outline-hidden focus:border-emerald-600 text-right font-nastaliq text-[13.5px] leading-[2.7] shadow-2xs"
                 />
               </div>
 
@@ -1398,7 +1398,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={issueDate}
                       onChange={(e) => setIssueDate(e.target.value)}
                       placeholder="DD-MMM-YYYY"
-                      className="w-24 sm:w-28 px-2 py-1 min-h-[30px] text-[10px] sm:text-[11px] font-mono border border-slate-300 rounded-md bg-white focus:outline-hidden text-center shadow-2xs"
+                      className="w-24 sm:w-28 px-2 py-1 min-h-[30px] text-[10px] sm:text-[11px] font-mono border border-slate-300 rounded-md bg-white focus:outline-hidden text-center leading-[2.7] shadow-2xs"
                     />
                   </div>
                 </div>
@@ -1473,7 +1473,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={registrationDate}
                       onChange={(e) => setRegistrationDate(e.target.value)}
                       placeholder="2026-10-01"
-                      className="w-24 sm:w-28 text-right font-mono text-emerald-900 font-bold border-b border-slate-300 bg-transparent focus:outline-hidden"
+                      className="w-24 sm:w-28 text-right font-mono text-emerald-900 font-bold border-b border-slate-300 bg-transparent focus:outline-hidden leading-[2.7]"
                     />
                   </div>
                   <div className="flex justify-between items-center py-0.5 border-b border-slate-200">
@@ -1483,7 +1483,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={committeePeriod}
                       onChange={(e) => setCommitteePeriod(e.target.value)}
                       placeholder="24 Months / 36 Months"
-                      className="w-24 sm:w-28 text-right font-semibold border-b border-slate-300 bg-transparent focus:outline-hidden"
+                      className="w-24 sm:w-28 text-right font-semibold border-b border-slate-300 bg-transparent focus:outline-hidden leading-[2.7]"
                     />
                   </div>
                   <div className="flex justify-between items-center py-0.5 border-b border-slate-200">
@@ -1493,7 +1493,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={monthlyInstallment}
                       onChange={(e) => setMonthlyInstallment(e.target.value)}
                       placeholder="Rs. 5,000"
-                      className="w-24 sm:w-28 text-right font-semibold border-b border-slate-300 bg-transparent focus:outline-hidden"
+                      className="w-24 sm:w-28 text-right font-semibold border-b border-slate-300 bg-transparent focus:outline-hidden leading-[2.7]"
                     />
                   </div>
                   <div className="flex justify-between items-center py-0.5 border-b border-slate-200">
@@ -1503,7 +1503,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={totalReceivedFigure}
                       onChange={(e) => setTotalReceivedFigure(e.target.value)}
                       placeholder="120,000"
-                      className="w-24 sm:w-28 text-right font-mono font-black text-slate-900 border-b border-slate-300 bg-transparent focus:outline-hidden"
+                      className="w-24 sm:w-28 text-right font-mono font-black text-slate-900 border-b border-slate-300 bg-transparent focus:outline-hidden leading-[2.7]"
                     />
                   </div>
                   <div className="flex justify-between items-center py-0.5">
@@ -1513,7 +1513,7 @@ export const RefundFormModal: React.FC<RefundFormModalProps> = ({
                       value={totalRefundFigure}
                       onChange={(e) => setTotalRefundFigure(e.target.value)}
                       placeholder="120,000"
-                      className="w-24 sm:w-28 text-right font-mono font-black text-rose-700 border-b border-slate-300 bg-transparent focus:outline-hidden"
+                      className="w-24 sm:w-28 text-right font-mono font-black text-rose-700 border-b border-slate-300 bg-transparent focus:outline-hidden leading-[2.7]"
                     />
                   </div>
                 </div>
